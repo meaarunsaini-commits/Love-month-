@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Valentine Week 2026</title>
+<style>
+body {
+  margin:0;
+  padding:0;
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(to bottom, #ffe6f0, #ffccd9);
+  overflow: hidden;
+}
+.center-box {
+  position: absolute;
+  top:50%;
+  left:50%;
+  transform: translate(-50%, -50%);
+  text-align:center;
+  background: rgba(255,255,255,0.95);
+  padding:30px;
+  border-radius:25px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  max-width:90%;
+}
+h1 {color:#ff4d6d;margin-bottom:15px;}
+select,button {
+  padding:12px 25px;margin:10px;border-radius:30px;border:none;font-size:16px;cursor:pointer;
+}
+button {background:#ff4d6d;color:white;}
+.message {margin-top:20px;font-size:18px;color:#ff3366;}
+.emoji {font-size:28px;}
+/* Animations */
+.petal {
+  position:absolute;width:25px;height:25px;
+  background:url('https://i.ibb.co/3YqD0Jh/rose-petal.png') no-repeat center/cover;
+  pointer-events:none;
+  animation: fall 5s linear infinite;
+}
+@keyframes fall {0%{transform:translateY(-50px) rotate(0deg);}100%{transform:translateY(100vh) rotate(360deg);}}
+.heart {
+  position:absolute;width:30px;height:30px;
+  background:url('https://i.ibb.co/ZdBkqHq/heart.png') no-repeat center/cover;
+  pointer-events:none;
+  animation: float 4s linear infinite;
+}
+@keyframes float {0%{transform:translateY(100%) scale(0.5);}50%{transform:translateY(50%) scale(1);}100%{transform:translateY(0) scale(0.5);}}
+</style>
+</head>
+<body>
+
+<div class="center-box" id="box">
+<h1>Aaj konsi date hai? 💌</h1>
+<select id="dateSelect">
+<option value="">--Select Date--</option>
+<option value="7">7 February</option>
+<option value="8">8 February</option>
+<option value="9">9 February</option>
+<option value="10">10 February</option>
+<option value="11">11 February</option>
+<option value="12">12 February</option>
+<option value="13">13 February</option>
+<option value="14">14 February</option>
+</select>
+</div>
+
+<script>
+const box = document.getElementById("box");
+
+// Full plan for 10–15 steps per day
+const dayData = {
+7:{title:"Aaj Rose Day hai 🌹",desc:"This rose for you and your smile for me 💖",anim:"petal",lines:[
+"Step 1: A special rose for a special you 🌹",
+"Step 2: Every petal reminds me of your smile 💖",
+"Step 3: Do you like this rose? 💐",
+"Step 4: Famous quote: 'Love is the flower you've got to let grow.'",
+"Step 5: Another quote: 'You are my sunshine, my only sunshine.'",
+"Step 6: Romantic feeling: 'I cannot stop thinking of you ❤️'",
+"Step 7: Emoji: 🌹🌹🌹",
+"Step 8: Next question: 'Will you accept this rose?'",
+"Step 9: Yes / No branching",
+"Step10: Final line: 'I love you more than words can say 💖'",
+"Step11: Heart animation starts",
+"Step12: Romantic quote: 'You complete me ❤️'",
+"Step13: Petals falling continues",
+"Step14: Smile emoji: 😊",
+"Step15: Final: 'I LOVE YOU 3000 🌹❤️'"
+]},
+8:{title:"Propose Day 💌",desc:"Will you be my Valentine? 💖",anim:"petal",lines:[
+"Step1: Today is Propose Day 💌",
+"Step2: I have a question for you ❤️",
+"Step3: Famous line: 'Every love story is beautiful, but ours is my favorite.'",
+"Step4: Rose emoji 🌹",
+"Step5: Do you want to be mine? 💖",
+"Step6: Yes / No options",
+"Step7: Romantic feeling: 'I can't imagine life without you 🥰'",
+"Step8: Heart emojis 💘",
+"Step9: Quote: 'You are my today and all of my tomorrows'",
+"Step10: Smile emoji 😊",
+"Step11: Heart animation starts",
+"Step12: Romantic message: 'You make my world complete 💖'",
+"Step13: Petals falling",
+"Step14: Final line: 'Forever yours ❤️'",
+"Step15: End: 'I LOVE YOU 3000 💘'"
+]},
+// Similarly fill 9–14 Feb
+9:{title:"Chocolate Day 🍫",desc:"You look like this chocolate sweety 😍",anim:"petal",lines:[
+"Step1: Chocolate Day 🍫",
+"Step2: Sweet like chocolate 😍",
+"Step3: Famous line: 'Life is like chocolate, sweet because of you.'",
+"Step4: Heart emoji ❤️",
+"Step5: Do you want chocolate? 🍫",
+"Step6: Yes / No",
+"Step7: Romantic feeling 'You are my sweetest 💖'",
+"Step8: Smile emoji 😊",
+"Step9: Quote: 'You melt my heart every day ❤️'",
+"Step10: Heart animation",
+"Step11: Petals continue",
+"Step12: Romantic line: 'You make me complete 💖'",
+"Step13: Quote: 'You are my everything ❤️'",
+"Step14: Emoji 😊",
+"Step15: Final: 'I LOVE YOU 3000 💘'"
+]},
+10:{title:"Teddy Day 🧸",desc:"You are my cute teddy dear 💖",anim:"petal",lines:[
+"Step1: Teddy Day 🧸",
+"Step2: Cute like teddy 🥰",
+"Step3: Famous line: 'You are my cuddle buddy ❤️'",
+"Step4: Emoji: 🧸💖",
+"Step5: Do you like this teddy?",
+"Step6: Yes / No",
+"Step7: Romantic: 'You make me smile every day 💞'",
+"Step8: Heart emojis",
+"Step9: Quote: 'My love for you is endless ❤️'",
+"Step10: Smile emoji",
+"Step11: Heart animation",
+"Step12: Petals falling",
+"Step13: Romantic quote",
+"Step14: Emoji",
+"Step15: 'I LOVE YOU 3000 💘'"
+]},
+11:{title:"Promise Day 🤝",desc:"Promise me for always with me 💖",anim:"petal",lines:[
+"Step1: Promise Day 🤝",
+"Step2: I promise you my love 💖",
+"Step3: Famous line: 'Forever is just the beginning with you.'",
+"Step4: Emoji: 🤝❤️",
+"Step5: Will you keep this promise?",
+"Step6: Yes / No",
+"Step7: Romantic line",
+"Step8: Heart animation",
+"Step9: Petals falling",
+"Step10: Quote",
+"Step11: Smile emoji",
+"Step12: Romantic line",
+"Step13: Heart animation",
+"Step14: Quote",
+"Step15: 'I LOVE YOU 3000 💘'"
+]},
+12:{title:"Hug Day 🤗",desc:"I want to hug you my dear cuty 💖",anim:"petal",lines:[
+"Step1: Hug Day 🤗",
+"Step2: I want to hug you forever 💖",
+"Step3: Famous line: 'Your hugs are my heaven.'",
+"Step4: Emoji: 🤗❤️",
+"Step5: Do you want a hug?",
+"Step6: Yes / No",
+"Step7: Romantic message",
+"Step8: Heart animation",
+"Step9: Petals falling",
+"Step10: Quote",
+"Step11: Smile emoji",
+"Step12: Romantic line",
+"Step13: Heart animation",
+"Step14: Quote",
+"Step15: 'I LOVE YOU 3000 💘'"
+]},
+13:{title:"Kiss Day 😘",desc:"I want to kiss your rosy lips 💖",anim:"petal",lines:[
+"Step1: Kiss Day 😘",
+"Step2: My kiss is for you 💖",
+"Step3: Famous quote",
+"Step4: Emoji: 😘❤️",
+"Step5: Do you accept my kiss?",
+"Step6: Yes / No",
+"Step7: Romantic feeling",
+"Step8: Heart animation",
+"Step9: Petals falling",
+"Step10: Quote",
+"Step11: Smile emoji",
+"Step12: Romantic line",
+"Step13: Heart animation",
+"Step14: Quote",
+"Step15: 'I LOVE YOU 3000 💘'"
+]},
+14:{title:"Valentine Day ❤️",desc:"Will you be my Valentine dear? 💖",anim:"heart",lines:[
+"Step1: Happy Valentine ❤️",
+"Step2: You are my everything 💖",
+"Step3: Famous love line",
+"Step4: Emoji ❤️💘",
+"Step5: Will you be mine?",
+"Step6: Yes / No",
+"Step7: Romantic feeling",
+"Step8: Heart animation",
+"Step9: Petals falling",
+"Step10: Quote",
+"Step11: Smile emoji",
+"Step12: Romantic line",
+"Step13: Heart animation",
+"Step14: Quote",
+"Step15: 'I LOVE YOU 3000 💘'"
+]}
+};
+
+// Step tracker
+let currentStep=0;
+let currentDay=null;
+
+function addAnimation(type){
+  const container=document.body;
+  for(let i=0;i<20;i++){
+    const div=document.createElement("div");
+    div.className=type;
+    div.style.left=Math.random()*100+"vw";
+    div.style.animationDelay=(Math.random()*5)+"s";
+    container.appendChild(div);
+  }
+}
+
+function showStep(day,step){
+  currentDay=day;
+  currentStep=step;
+  const content=dayData[day].lines[step];
+  box.innerHTML=`
+    <h1>${content}</h1>
+    <button onclick="nextStep()">Next 💖</button>
+  `;
+  if(step==0 || step==1) addAnimation(dayData[day].anim);
+}
+
+function nextStep(){
+  if(currentStep<dayData[currentDay].lines.length-1){
+    showStep(currentDay,currentStep+1);
+  } else {
+    box.innerHTML=`<h1>Hope you loved it ❤️🌹</h1>`;
+  }
+}
+
+document.getElementById("dateSelect").addEventListener("change",function(){
+  if(this.value) showStep(this.value,0);
+});
+</script>
+</body>
+</html>
